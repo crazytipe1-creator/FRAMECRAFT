@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FRAMECRAFT</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23101010'/%3E%3Cpath d='M8 8H56V56H8Z' fill='none' stroke='%23d4af37' stroke-width='6'/%3E%3Cpath d='M14 48L28 28L36 40L41 34L50 48Z' fill='%23d4af37'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#101010;--card:#1c1c1c;--gold:#d4af37;--text:#f3eee0;--mute:#aaa294}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+header,main,footer{max-width:1000px;margin:auto;padding:16px}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.2}
+h1{color:var(--gold);font-size:2.2rem;letter-spacing:.06em;cursor:default;user-select:none}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px 0}
+button,.btn{background:var(--gold);color:#101010;border:0;border-radius:4px;padding:10px 16px;font:600 15px system-ui;cursor:pointer;white-space:nowrap}
+button.alt{background:none;color:var(--gold);border:1px solid var(--gold)}
+input,textarea,select{width:100%;background:var(--bg);color:var(--text);border:1px solid #555;border-radius:4px;padding:10px;font:inherit;margin:4px 0 10px}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px;margin-top:8px}
+.item{display:flex;flex-direction:column;gap:6px}
+.frame{border:10px solid;border-image:linear-gradient(135deg,#f6e27a,#8a6d1d,#d4af37,#6b5313) 1;background:var(--card);padding:8px;aspect-ratio:4/5;display:grid;place-items:center}
+.frame img{width:100%;height:100%;object-fit:contain;min-height:0;min-width:0}
+.slider{position:relative}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;width:100%;height:100%;min-width:0;min-height:0}
+.slides img{flex:0 0 100%;scroll-snap-align:start}
+.slider>button{position:absolute;top:50%;transform:translateY(-50%);padding:6px 11px;background:#000b;color:var(--gold)}
+.slider>.l{left:2px}.slider>.r{right:2px}
+.count{position:absolute;bottom:2px;right:6px;background:#000b;font-size:12px;padding:0 6px;border-radius:8px}
+.frame{overflow:hidden}
+#contact{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#contact a{text-decoration:none;white-space:normal;overflow-wrap:anywhere}
+.badge{align-self:flex-start;border:1px solid var(--gold);color:var(--gold);border-radius:10px;padding:0 8px;font-size:12px}
+dialog.wide{width:min(96vw,720px)}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:12px 0}
+.row[hidden]{display:none}
+.row{border-bottom:1px solid #333;padding-bottom:8px}
+.row img{width:48px;height:60px;object-fit:cover}
+.row span{min-width:140px}
+label.check{display:flex;gap:8px;align-items:center;margin:6px 0}
+label.check input{width:auto;margin:0}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.thumbs div{display:grid;gap:4px;justify-items:center}
+.thumbs img{width:64px;height:80px;object-fit:contain;background:#000}
+label.btn{display:inline-block;margin:0 8px 12px 0}
+.price{color:var(--gold);font-weight:600}
+.mute{color:var(--mute)}
+dialog{background:var(--card);color:var(--text);border:1px solid var(--gold);border-radius:6px;width:min(94vw,520px);max-height:90vh;padding:18px}
+dialog::backdrop{background:#000c}
+dialog h2{margin:12px 0 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.row span{flex:1}
+pre{white-space:pre-wrap;font:inherit;margin-top:12px}
+
+body{background:radial-gradient(ellipse at 50% -10%,#3a2f10,transparent 60%) var(--bg)}
+h1{display:flex;align-items:center;gap:10px;font-size:clamp(1.5rem,8vw,2.4rem)}
+h1 span{background:linear-gradient(100deg,#d4af37 35%,#fff6c8 50%,#d4af37 65%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+.mark{width:44px;height:44px;flex:none}
+.draw{stroke-dasharray:520;animation:draw 1.6s ease both}
+#splash{position:fixed;inset:0;z-index:9;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:14px;color:var(--gold);font:1.6rem Georgia,serif;letter-spacing:.2em;pointer-events:none;animation:bye .6s 1.6s forwards}
+.mark.big{width:120px;height:120px}
+.hero{text-align:center;padding:8px 0 4px}
+.hero h2{font-size:1.5rem;animation:rise .8s 1.8s both}
+.wall{display:flex;justify-content:center;align-items:flex-start;gap:22px;height:112px;margin-top:6px}
+.wall i{position:relative;width:58px;height:70px;margin-top:22px;border:6px solid var(--gold);background:linear-gradient(160deg,#355c7d,#c06c84);transform-origin:50% -22px;animation:swing 3.2s ease-in-out infinite alternate;box-shadow:0 8px 18px #0009}
+.wall i::before{content:"";position:absolute;left:50%;bottom:100%;margin-bottom:6px;height:22px;width:1px;background:var(--mute)}
+.wall i:nth-child(2){width:74px;height:86px;background:linear-gradient(160deg,#134e5e,#71b280);animation-delay:-1.6s}
+.wall i:nth-child(3){background:linear-gradient(160deg,#8e5a2b,#e8b960);animation-delay:-.8s}
+button,.btn{border-radius:30px;background:linear-gradient(135deg,#f6e27a,#d4af37 55%,#a8871f);transition:transform .15s,box-shadow .2s}
+button.alt{background:none}
+button:hover{box-shadow:0 0 14px #d4af3788}button:active{transform:scale(.94)}
+.item{background:var(--card);padding:10px;border-radius:12px;animation:rise .6s both;transition:transform .25s,box-shadow .25s}
+.item:nth-child(2n){animation-delay:.12s}.item:nth-child(3n){animation-delay:.24s}
+.item:hover{transform:translateY(-6px);box-shadow:0 10px 26px #d4af3733}
+.item [data-buy]{animation:pulse 2.6s infinite;margin-top:auto}
+.badge{animation:pulse 1.8s infinite}
+dialog[open]{animation:pop .3s ease}
+footer{text-align:center;margin-top:30px;border-top:1px solid #d4af3755}
+#contact{justify-content:center}
+@keyframes shine{to{background-position:-250% 0}}
+@keyframes draw{from{stroke-dashoffset:520}}
+@keyframes bye{to{opacity:0;visibility:hidden}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@keyframes swing{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes pulse{50%{box-shadow:0 0 16px #d4af37aa}}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#splash{display:none}}
+dialog.wide{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border:0;border-radius:0;background:var(--bg);padding:16px max(16px,calc(50vw - 320px)) 40px}
+.wide h2{margin:16px 0 12px;color:var(--gold)}
+.wide .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 20px;overflow:visible}
+.wide .tabs button{padding:12px 4px;border-radius:10px;white-space:normal;font-size:14px}
+.card{background:var(--card);border:1px solid #333;border-radius:14px;padding:16px;margin-bottom:16px}
+.card h3{color:var(--gold);margin-bottom:12px}
+.card.row{display:block;padding:16px}
+.card.row[hidden]{display:none}
+.field{display:block;margin-bottom:6px}.field span{font-size:14px;color:var(--mute)}
+.info{display:flex;gap:14px}.info img{width:72px;height:90px;border-radius:6px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.danger{color:#ff8a80!important;border-color:#ff8a80!important}
+.wide-btn{width:100%;margin-top:8px}
+.publish{margin-top:32px;border-color:var(--gold)}
+#msg a.btn{display:block;text-align:center;text-decoration:none;margin:8px 0}
+.shot{display:block;width:120px;margin:8px auto;border:4px solid #d4af37}
+a.call{display:inline-block;text-decoration:none;margin-top:8px}
+.acts a.link{text-align:center;text-decoration:none}
+.card p{overflow-wrap:anywhere;margin-top:8px}
+.err{color:#ff8a80;margin-top:8px;font-weight:600}
+.grid{align-items:start;grid-auto-flow:dense}
+.slider .frame{display:block;aspect-ratio:auto;padding:0}
+.slider .slides{aspect-ratio:4/5;height:auto}
+.item.full{grid-column:1/-1}
+.wall{perspective:500px;height:124px}
+.wall i{animation:swing3d 3.6s ease-in-out infinite alternate;border-image:linear-gradient(135deg,#fff3b0,#8a6d1d,#f6e27a,#6b5313) 1}
+.wall i::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#fff7 50%,transparent 65%) 0/300% 100%;animation:shine 3s linear infinite}
+.grid{perspective:900px}
+.item{animation:flipin .8s cubic-bezier(.2,.8,.2,1) backwards;transform-style:preserve-3d;border:1px solid #d4af3733;background:linear-gradient(160deg,#262626,#161616)}
+.item .slider{transform:translateZ(18px)}
+.item:hover{transform:rotateX(4deg) translateY(-6px)}
+.hero h2{background:linear-gradient(90deg,#fff,#f6e27a,#fff) 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise .8s 1.8s backwards,shine 5s linear infinite}
+button,.btn{position:relative;overflow:hidden}
+#nav button{animation:rise .5s backwards;flex:none}
+.ripple{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:#fff9;pointer-events:none;animation:ripple .6s ease-out forwards}
+dialog[open]{animation:flipopen .45s cubic-bezier(.2,.9,.3,1.2)}
+dialog[open]::backdrop{animation:fade .4s}
+.card{animation:rise .45s backwards}.card:nth-of-type(2){animation-delay:.08s}.card:nth-of-type(3){animation-delay:.16s}
+.spark{position:fixed;bottom:-10px;width:5px;height:5px;border-radius:50%;background:#f6e27a;box-shadow:0 0 8px #d4af37;pointer-events:none;z-index:1;opacity:.5;animation:float linear infinite}
+.confetti{position:fixed;top:-12px;width:8px;height:14px;pointer-events:none;z-index:9;animation:fall 1.8s ease-in forwards}
+#snd{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:5;font-size:13px;padding:8px 14px}
+body{padding-bottom:56px}
+@keyframes swing3d{from{transform:rotate(-5deg) rotateY(-28deg)}to{transform:rotate(5deg) rotateY(28deg)}}
+@keyframes flipin{from{opacity:0;transform:translateY(40px) rotateX(-35deg) scale(.9)}}
+@keyframes flipopen{from{opacity:0;transform:perspective(800px) rotateX(-25deg) translateY(60px) scale(.9)}}
+@keyframes fade{from{opacity:0}}
+@keyframes ripple{to{transform:scale(12);opacity:0}}
+@keyframes float{to{transform:translate(30px,-105vh);opacity:0}}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){.spark,.confetti,.ripple{display:none}}
+/* popups stay centred and steady */
+dialog{position:fixed;inset:0;margin:auto;height:fit-content;overflow-x:hidden;overscroll-behavior:contain}
+dialog.login{width:min(90vw,380px);margin:14vh auto auto;text-align:center}
+dialog.wide{margin:0;height:100dvh}
+html:has(dialog[open]){overflow:hidden}
+</style>
+</head>
+<body>
+<div id="splash" aria-hidden="true"><svg class="mark big" viewBox="0 0 64 64" aria-hidden="true"><path class="draw" d="M6 6H58V58H6Z M15 15H49V49H15Z M6 6L15 15 M58 6L49 15 M58 58L49 49 M6 58L15 49" fill="none" stroke="#d4af37" stroke-width="3"/><path d="M17 46L28 29L35 39L39 34L47 46Z" fill="#d4af37"/><circle cx="40" cy="23" r="4" fill="#f6e27a"/></svg><b>FRAMECRAFT</b></div>
+<header><h1 id="logo"><svg class="mark " viewBox="0 0 64 64" aria-hidden="true"><path class="draw" d="M6 6H58V58H6Z M15 15H49V49H15Z M6 6L15 15 M58 6L49 15 M58 58L49 49 M6 58L15 49" fill="none" stroke="#d4af37" stroke-width="3"/><path d="M17 46L28 29L35 39L39 34L47 46Z" fill="#d4af37"/><circle cx="40" cy="23" r="4" fill="#f6e27a"/></svg><span>FRAMECRAFT</span></h1>
+<div class="hero"><div class="wall" aria-hidden="true"><i></i><i></i><i></i></div><h2>Your memories, beautifully framed</h2><p class="mute">Custom frames, MDF frames, wall hangings, gifts and photo prints</p></div><nav id="nav"></nav></header>
+<main id="main"></main>
+<footer class="mute"><svg class="mark " viewBox="0 0 64 64" aria-hidden="true"><path class="draw" d="M6 6H58V58H6Z M15 15H49V49H15Z M6 6L15 15 M58 6L49 15 M58 58L49 49 M6 58L15 49" fill="none" stroke="#d4af37" stroke-width="3"/><path d="M17 46L28 29L35 39L39 34L47 46Z" fill="#d4af37"/><circle cx="40" cy="23" r="4" fill="#f6e27a"/></svg><p>Choose a product and order on WhatsApp.</p><div id="contact"></div></footer>
+<dialog id="dlg"></dialog>
+
+<script id="data" type="application/json">{"v":0,"phone":"","pass":"","cats":["Custom frames","Family frames","MDF frames","Wall hangings","Gifts","Photo prints"],"products":[],"pages":[]}</script>
+<script>
+const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+const $=s=>document.querySelector(s), KEY='framecraft';
+let db=JSON.parse($('#data').textContent);
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.v>db.v)db=d}catch(e){}
+let view='Home',tab='products';
+const OKEY='framecraft_orders';let orders=[];try{orders=JSON.parse(localStorage.getItem(OKEY))||[]}catch(e){}
+const keep=()=>{try{localStorage.setItem(OKEY,JSON.stringify(orders))}catch(e){alert('Order could not be saved: storage is full or blocked.')}};
+function readOrder(t){t=t.replace(/\r/g,'');const get=k=>((t.match(new RegExp('^\\W*'+k+':[ \\t]*(.*)$','m'))||[])[1]||'').trim();
+  const o={product:get('Product'),code:get('Code'),price:get('Price'),qty:get('Quantity'),name:get('Name'),mobile:get('Mobile').replace(/\D/g,''),email:get('Email'),address:((t.match(/^Address:([\s\S]*)/m)||[])[1]||'').trim()};
+  return o.code&&o.name&&o.mobile?o:null}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const hash=s=>{let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return String(h)};
+function save(){db.v=Date.now();try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){alert('Storage is full or blocked. Download the updated website now so you do not lose changes.')}render()}
+
+const pics=p=>p.imgs||(p.img?[p.img]:[]);
+function slider(p){const a=pics(p);return `<div class="slider"><div class="frame"><div class="slides">${a.map((u,i)=>`<img src="${u}" alt="${esc(p.name)} photo ${i+1}">`).join('')}</div></div>${a.length>1?`<button class="l" data-slide="-1" aria-label="Previous photo">‹</button><button class="r" data-slide="1" aria-label="Next photo">›</button><span class="count">1/${a.length}</span>`:''}</div>`}
+document.addEventListener('scroll',e=>{const t=e.target;if(t.classList&&t.classList.contains('slides')){const c=t.closest('.slider').querySelector('.count');if(c)c.textContent=Math.round(t.scrollLeft/t.clientWidth)+1+'/'+t.children.length}},true);
+const dial=()=>{let n=String(db.call||db.phone||'').replace(/\D/g,'').replace(/^0+/,'');return n?'+'+(n.length===10?'91'+n:n):''};
+// frame takes the shape of the first photo
+document.addEventListener('load',e=>{const i=e.target,b=i.parentNode;if(i.tagName==='IMG'&&b.classList.contains('slides')&&i===b.firstElementChild&&i.naturalHeight){const r=i.naturalWidth/i.naturalHeight;b.style.aspectRatio=Math.min(2.5,Math.max(.6,r));const card=b.closest('.item');if(card&&r>1.3)card.classList.add('full')}},true);
+function render(){
+  $('#contact').innerHTML=[dial()&&['tel:'+dial(),'Call '+dial()],db.phone&&['https://wa.me/'+db.phone,'WhatsApp +'+db.phone],db.email&&['mailto:'+db.email,'Email '+db.email]].filter(Boolean).map(([h,t])=>`<a class="btn" href="${esc(h)}">${esc(t)}</a>`).join('')+(dial()?`<button class="alt" data-copy="${dial()}">Copy number</button>`:'');
+  $('#nav').innerHTML=['Home','All',...db.cats,...db.pages.map(p=>p.title)].map(n=>`<button class="${n===view?'':'alt'}" data-v="${esc(n)}">${esc(n)}</button>`).join('');
+  const page=db.pages.find(p=>p.title===view);
+  if(page){$('#main').innerHTML=`<h2>${esc(page.title)}</h2><pre>${esc(page.text)}</pre>`;return}
+  const list=db.products.filter(p=>!p.hide&&(view==='All'||(view==='Home'?p.home!==false:p.cat===view)));
+  $('#main').innerHTML=list.length?`<div class="grid">${list.map(p=>`<div class="item">${slider(p)}${p.badge?`<span class="badge">${esc(p.badge)}</span>`:''}<h3>${esc(p.name)}</h3><div class="price">₹${esc(p.price)}</div><button data-buy="${p.id}">Order</button></div>`).join('')}</div>`:'<p class="mute">No products here yet. Please check back soon.</p>';
+}
+function open(html){const d=$('#dlg');d.className='';d.innerHTML=`<button class="alt" data-close>Close</button>${html}`;if(!d.open)d.showModal()}
+
+function buy(p){
+  open(`<h2>${esc(p.name)}</h2><p class="price">₹${esc(p.price)}</p><p>${esc(p.desc)}</p>
+  <div style="max-width:300px;margin:0 auto 12px">${slider(p)}</div>
+  <input id="cn" placeholder="Your name"><input id="cm" type="tel" placeholder="Mobile number (required)" aria-label="Mobile number"><input id="ce" type="email" placeholder="Email (required)" aria-label="Email"><input id="cq" type="number" min="1" value="1" aria-label="Quantity"><textarea id="ca" placeholder="Delivery address with PIN code (only for home delivery)"></textarea>
+  <button id="send">Order on WhatsApp</button> ${dial()?`<a class="btn call" href="tel:${dial()}">Call ${dial()}</a>`:''}<div id="msg" role="alert"></div>`);
+  const say=m=>{$('#msg').innerHTML=`<p class="err">${esc(m)}</p>`;$('#msg').scrollIntoView({block:'nearest'})};
+  $('#send').onclick=()=>{
+    const name=$('#cn').value.trim(),addr=$('#ca').value.trim(),q=Math.max(1,parseInt($('#cq').value)||1);
+    if(!db.phone)return say('Ordering is not set up yet.');
+    if(!name)return say('Enter your name.');
+    const mob=$('#cm').value.replace(/\D/g,'').replace(/^(91|0)(?=\d{10}$)/,''),mail=$('#ce').value.trim();
+    if(mob.length!==10)return say('Enter your 10-digit mobile number.');
+    if(!/^\S+@\S+\.\S+$/.test(mail))return say('Enter a valid email address.');
+    const msg=`New order\nProduct: ${p.name}\nCode: FC${p.id}\nPrice: ₹${p.price}\nQuantity: ${q}${p.link?'\nImage: '+p.link:''}\nName: ${name}\nMobile: ${mob}\nEmail: ${mail}${addr?'\nAddress: '+addr:''}`;
+    const t=encodeURIComponent(msg),web=`https://wa.me/${db.phone}?text=${t}`;
+    $('#msg').innerHTML=`<p>Press send in WhatsApp. If the chat did not open, tap below.</p><a class="btn" href="whatsapp://send?phone=${db.phone}&text=${t}">Open WhatsApp</a> <a class="btn" href="${web}" target="_blank" rel="noopener">Open in browser</a><p class="mute">If neither opens, open this page in Chrome. Or message +${db.phone} with these details:</p><textarea rows="8" readonly>${esc(msg)}</textarea>`;
+    let file=null;const u=pics(p)[0];
+    if(u){const bin=atob(u.split(',')[1]);file=new File([Uint8Array.from(bin,c=>c.charCodeAt(0))],`FC${p.id}.jpg`,{type:'image/jpeg'})}
+    if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
+      $('#msg').insertAdjacentHTML('afterbegin',`<div class="card"><p><b>Also send the product photo (optional)</b></p><img class="shot" src="${u}" alt="Product photo"><p>Tap the button, choose WhatsApp, then select +${db.phone}. Save this number first so it is easy to find.</p><button id="share">Share product photo</button></div>`);
+      $('#share').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(msg).catch(()=>{});navigator.share({files:[file],text:msg}).catch(()=>{})};
+    }
+    location.href=/Android|iPhone|iPad/i.test(navigator.userAgent)?`whatsapp://send?phone=${db.phone}&text=${t}`:web;
+    $('#msg').scrollIntoView({behavior:'smooth'});
+  };
+}
+
+function login(){
+  open(`<h2>${db.pass?'Admin login':'Create admin password'}</h2><input type="password" id="pw" placeholder="Password"><button id="go">Continue</button>`);
+  $('#dlg').className='login';$('#pw').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};
+  $('#go').onclick=()=>{const v=$('#pw').value;if(v.length<4)return alert('Use at least 4 characters.');
+    if(!db.pass){db.pass=hash(v);save()}else if(hash(v)!==db.pass)return alert('Wrong password.');admin()};
+}
+function admin(edit){
+  const form=tab==='form',p=db.products.find(x=>x.id===edit)||{};
+  const tabs=[['products','Products'],['form',edit?'Edit product':'Add product'],['contact','Contact'],['pages','Pages'],['backup','Backup']];
+  let body='';
+  const card=(t,h)=>`<section class="card"><h3>${t}</h3>${h}</section>`;
+  const field=(t,h)=>`<label class="field"><span>${t}</span>${h}</label>`;
+  if(tab==='products')body=`<input id="q" placeholder="Search by name or category" aria-label="Search products">${db.products.map((x,i)=>`<section class="card prod row" data-k="${esc((x.name+' '+x.cat).toLowerCase())}"><div class="info">${pics(x)[0]?`<img src="${pics(x)[0]}" alt="">`:''}<div><b>${esc(x.name)}</b><div class="price">₹${esc(x.price)}</div><small class="mute">${esc(x.cat)}${x.home!==false?', on Home':''}${x.hide?', hidden':''}</small></div></div><div class="acts"><button data-edit="${x.id}">Edit</button><button class="alt" data-hide="${x.id}">${x.hide?'Show':'Hide'}</button><button class="alt" data-up="${i}">Move up</button><button class="alt danger" data-del="${x.id}">Delete</button></div></section>`).join('')||card('No products yet','<p class="mute">Open the Add product tab to list your first one.</p>')}`;
+  if(form)body=card('Details',field('Product name',`<input id="pn" value="${esc(p.name)}">`)+field('Price (₹)',`<input id="pp" type="number" value="${esc(p.price)}">`)+field('Description',`<textarea id="pd" rows="3">${esc(p.desc)}</textarea>`)+field('Label, like New or Offer (optional)',`<input id="pb" value="${esc(p.badge)}">`))
+    +card('Photos','<p class="mute">Add one at a time, up to 4.</p><div id="th" class="thumbs"></div><label class="btn" id="addl">+ Add photo<input type="file" accept="image/*" id="pi" multiple hidden></label>'+field('Image web link (optional)',`<input id="pl" value="${esc(p.link)}">`))
+    +card('Where to show',field('Category',`<select id="pc">${db.cats.map(c=>`<option ${c===p.cat?'selected':''}>${esc(c)}</option>`).join('')}</select>`)+field('Or write a new category','<input id="nc">')+`<label class="check"><input type="checkbox" id="ph1" ${p.home!==false?'checked':''}>Show on Home page</label><label class="check"><input type="checkbox" id="pv" ${p.hide?'':'checked'}>Visible to customers</label>`)+'<button id="sv" class="wide-btn">Save product</button>';
+  if(tab==='cats')body=db.cats.map((c,i)=>`<section class="card"><input id="cat${i}" value="${esc(c)}" aria-label="Category name"><div class="acts"><button data-rc="${i}">Save name</button><button class="alt danger" data-dc="${i}">Remove</button></div></section>`).join('')||card('No categories','<p class="mute">Write a new one while adding a product.</p>');
+  if(tab==='contact')body=card('Contact details',field('WhatsApp number (orders come here)',`<input id="ph" inputmode="numeric" value="${esc(db.phone)}">`)+field('Call number',`<input id="cl" inputmode="numeric" value="${esc(db.call)}">`)+field('Email',`<input id="em" type="email" value="${esc(db.email)}">`)+'<button id="sp" class="wide-btn">Save contact details</button>');
+  if(tab==='pages')body=card('New page',field('Page title, like About us','<input id="gt">')+field('Page text','<textarea id="gx" rows="5"></textarea>')+'<button id="ag" class="wide-btn">Save page</button>')+db.pages.map((g,i)=>`<section class="card"><b>${esc(g.title)}</b><div class="acts"><button class="alt danger" data-dp="${i}">Delete</button></div></section>`).join('');
+  if(tab==='backup')body=card('Download backup','<p class="mute">Save all your data in one file.</p><button id="bk" class="wide-btn">Download backup</button>')+card('Restore','<p class="mute">Choose a backup file or older website file. It replaces the current products.</p><input type="file" id="rs" accept=".json,.html" aria-label="Choose backup file">');
+  tabs.splice(2,0,['cats','Categories']);
+  tabs.unshift(['orders',`Orders (${orders.filter(o=>!o.done).length})`]);
+  if(tab==='orders')body=card('Add order from WhatsApp',field('Paste the full order message here','<textarea id="om" rows="6"></textarea>')+'<button id="oa" class="wide-btn">Add order</button>')+(orders.map((o,i)=>{const x=db.products.find(p=>'FC'+p.id===o.code),img=x&&pics(x)[0];
+    return `<section class="card"><div class="info">${img?`<img src="${img}" alt="Ordered product">`:''}<div><b>${esc(o.product)}</b><div class="price">₹${esc(o.price.replace('₹',''))} × ${esc(o.qty)}</div><small class="mute">${esc(o.code)}, ${o.done?'Completed':'New'}, ${esc(o.date)}</small></div></div>
+    <p><b>${esc(o.name)}</b><br>${esc(o.mobile)}<br>${esc(o.email)}${o.address?'<br>'+esc(o.address):''}</p>
+    <div class="acts"><a class="btn link" href="tel:+91${esc(o.mobile.slice(-10))}">Call</a><a class="btn link" href="https://wa.me/91${esc(o.mobile.slice(-10))}" target="_blank" rel="noopener">WhatsApp</a><button class="alt" data-od="${i}">${o.done?'Mark as new':'Mark completed'}</button><button class="alt danger" data-ox="${i}">Delete</button></div></section>`}).join('')||card('No orders yet','<p class="mute">Orders you add will appear here.</p>'));
+  open(`<h2>Admin panel</h2><div class="tabs">${tabs.map(([k,n])=>`<button class="${k===tab?'':'alt'}" data-tab="${k}">${n}</button>`).join('')}</div>${body}<section class="card publish"><h3>Publish</h3><p class="mute">After changes, download the file and upload it to your host.</p><button id="ex" class="wide-btn">Download updated website</button></section>`);
+  $('#dlg').className='wide';$('#dlg').scrollTop=0;
+  if(tab==='products')$('#q').oninput=e=>document.querySelectorAll('[data-k]').forEach(r=>r.hidden=!r.dataset.k.includes(e.target.value.toLowerCase()));
+  if(tab==='contact')$('#sp').onclick=()=>{const num=id=>{const n=$(id).value.replace(/\D/g,'');return n.length===10?'91'+n:n};
+    const w=num('#ph'),c=num('#cl'),m=$('#em').value.trim();
+    if((w&&w.length<11)||(c&&c.length<11))return alert('Enter a 10-digit number, or include the country code.');
+    if(m&&!/^\S+@\S+\.\S+$/.test(m))return alert('Enter a valid email address.');
+    db.phone=w;db.call=c;db.email=m;save();admin();alert('Contact details saved.')};
+  let draft=pics(p).slice(),busy=false;
+  if(form){
+    const show=()=>{$('#th').innerHTML=draft.map((u,i)=>`<div><img src="${u}" alt="Photo ${i+1}"><button class="alt" data-rm="${i}">Remove</button></div>`).join('');$('#addl').hidden=draft.length>=4;$('#addl').style.display=draft.length>=4?'none':''};
+    $('#th').onclick=e=>{const i=e.target.dataset.rm;if(i!==undefined){draft.splice(+i,1);show()}};
+    $('#pi').onchange=async e=>{const files=[...e.target.files];e.target.value='';busy=true;
+      for(const f of files){if(draft.length>=4){alert('Maximum 4 photos.');break}
+        try{const b=await createImageBitmap(f),k=Math.min(1,600/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(b,0,0,c.width,c.height);draft.push(c.toDataURL('image/jpeg',.7))}catch(x){alert('This photo could not be read. Use JPG or PNG.')}
+        if($('#th'))show()}
+      busy=false};
+    show();
+  }
+  if(form)$('#sv').onclick=async()=>{
+    const cat=$('#nc').value.trim()||$('#pc').value;if(cat==='Home'||cat==='All'||db.pages.some(g=>g.title===cat))return alert('Choose a different category name.');
+    if(!cat)return alert('Select or write a category.');
+    const name=$('#pn').value.trim(),price=$('#pp').value;if(!name||!price)return alert('Enter a name and price.');
+    if(busy)return alert('Photo is still loading. Try again in a moment.');
+    const imgs=draft;
+    const item={id:p.id||Date.now(),name,price,cat,home:$('#ph1').checked,hide:!$('#pv').checked,badge:$('#pb').value.trim(),desc:$('#pd').value,link:$('#pl').value.trim(),imgs};
+    const i=db.products.findIndex(x=>x.id===item.id);i<0?(db.cats.includes(cat)||db.cats.push(cat),db.products.push(item)):(db.cats.includes(cat)||db.cats.push(cat),db.products[i]=item);save();tab='products';admin();
+  };
+  if(tab==='pages')$('#ag').onclick=()=>{const title=$('#gt').value.trim();if(!title||title==='Home'||title==='All'||db.cats.includes(title))return alert('Enter a page title.');db.pages=db.pages.filter(g=>g.title!==title);db.pages.push({title,text:$('#gx').value});save();admin()};
+  if(tab==='orders')$('#oa').onclick=()=>{const o=readOrder($('#om').value);if(!o)return alert('Paste the complete order message, with Code, Name and Mobile.');
+    const key=JSON.stringify(o);if(orders.some(x=>x.key===key)&&!confirm('This order is already added. Add it again?'))return;
+    orders.unshift({...o,key,done:false,date:new Date().toLocaleDateString('en-IN')});keep();admin()};
+  if(tab==='backup'){
+    $('#bk').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({...db,pass:'',orders})],{type:'application/json'}));a.download='framecraft-backup.json';a.click()};
+    $('#rs').onchange=async e=>{try{let t=await e.target.files[0].text();const m=t.match(/<script id="data" type="application\/json">([\s\S]*?)<\/script>/);if(m)t=m[1];
+      const d=JSON.parse(t);if(![d.products,d.cats,d.pages].every(Array.isArray))throw 0;
+      d.products.forEach(p=>{p.id=+p.id;p.imgs=pics(p).filter(u=>/^data:image\/[a-z]+;base64,[\w+\/=]+$/.test(u));delete p.img});
+      if(!confirm('Replace current data with '+d.products.length+' products from this file?'))return;
+      if(Array.isArray(d.orders)){orders=d.orders.map(o=>({...o,price:String(o.price||''),mobile:String(o.mobile||'').replace(/\D/g,'')}));keep()}delete d.orders;
+      db={...d,pass:db.pass};view='Home';save();tab='products';admin();alert('Restored.')}catch(x){alert('This is not a FRAMECRAFT backup file.')}};
+  }
+  $('#ex').onclick=()=>{const json=JSON.stringify(db).replace(/</g,'\\u003c');
+    const out=SRC.replace(/(<script id="data" type="application\/json">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+json+b);
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'text/html'}));a.download='index.html';a.click()};
+}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  if(d.slide){const x=t.parentNode.querySelector('.slides');x.scrollBy({left:d.slide*x.clientWidth,behavior:'smooth'})}
+  if(d.copy){const x=document.createElement('textarea');x.value=d.copy;x.readOnly=true;x.style.cssText='position:fixed;opacity:0';(t.closest('dialog')||document.body).appendChild(x);x.select();x.setSelectionRange(0,99);
+    let ok=false;try{ok=document.execCommand('copy')}catch(e){}x.remove();
+    const show=y=>{t.textContent=y?'Copied '+d.copy:'Long-press to copy: '+d.copy;t.style.userSelect=y?'':'text'};
+    ok?show(true):navigator.clipboard?navigator.clipboard.writeText(d.copy).then(()=>show(true),()=>show(false)):show(false)}
+  if(d.v){view=d.v;render()}
+  if(d.buy)buy(db.products.find(p=>p.id==d.buy));
+  if('close' in d)$('#dlg').close();
+  if(d.edit){tab='form';admin(+d.edit)}
+  if(d.tab){tab=d.tab;admin()}
+  if(d.up>0){const i=+d.up,a=db.products;[a[i-1],a[i]]=[a[i],a[i-1]];save();admin()}
+  if(d.hide){const x=db.products.find(p=>p.id==d.hide);x.hide=!x.hide;save();admin()}
+  if(d.rc){const i=+d.rc,old=db.cats[i],n=$('#cat'+i).value.trim();
+    if(!n||n==='Home'||n==='All'||db.pages.some(g=>g.title===n)||db.cats.some((c,j)=>j!==i&&c===n))alert('Enter a different category name.');
+    else if(n!==old){db.cats[i]=n;db.products.forEach(p=>{if(p.cat===old)p.cat=n});if(view===old)view=n;save();admin();alert('Category renamed.')}}
+  if(d.od){orders[d.od].done=!orders[d.od].done;keep();admin()}
+  if(d.ox&&confirm('Delete this order?')){orders.splice(+d.ox,1);keep();admin()}
+  if(d.dc){const c=db.cats[d.dc];if(db.products.some(p=>p.cat===c))alert('Move or delete the products in this category first.');else{db.cats.splice(+d.dc,1);if(view===c)view='Home';save();admin()}}
+  if(d.del&&confirm('Delete this product?')){db.products=db.products.filter(p=>p.id!=d.del);save();admin()}
+  if(d.dp&&confirm('Delete this page?')){db.pages.splice(+d.dp,1);save();admin()}
+});
+let taps=0,timer;
+$('#logo').onclick=()=>{clearTimeout(timer);timer=setTimeout(()=>taps=0,1500);if(++taps===5){taps=0;login()}};
+// sound effects (generated in the browser) and motion
+let ac,mute=false;try{mute=localStorage.getItem('framecraft_mute')==='1'}catch(e){}
+function tone(notes,type='sine',vol=.08){if(mute)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.07;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.2)})}catch(e){}}
+const snd=document.createElement('button');snd.id='snd';snd.className='alt';const label=()=>snd.textContent=mute?'Sound off':'Sound on';label();document.body.appendChild(snd);
+snd.onclick=()=>{mute=!mute;try{localStorage.setItem('framecraft_mute',mute?'1':'0')}catch(e){}label();tone([660,880])};
+document.addEventListener('click',e=>{const b=e.target.closest('button,a.btn,label.btn');if(!b||b===snd)return;const d=b.dataset;
+  if(d.v||d.tab)tone([392,587],'triangle');else if(d.buy||d.edit)tone([523,659,784]);else if('close' in d)tone([587,392]);else if(d.slide)tone([880],'triangle',.05);
+  else if(d.del||d.dp||d.dc||d.ox||d.rm)tone([220,165],'square',.04);else if(['send','sv','sp','ag','oa','share'].includes(b.id))tone([523,659,784,1047]);else tone([740]);
+  if(b.tagName!=='LABEL'){const r=b.getBoundingClientRect(),x=document.createElement('span');x.className='ripple';x.style.left=e.clientX-r.left+'px';x.style.top=e.clientY-r.top+'px';b.appendChild(x);setTimeout(()=>x.remove(),650)}
+  if(b.id==='send')setTimeout(()=>{const m=$('#msg a');if(!m)return;for(let i=0;i<40;i++){const c=document.createElement('i');c.className='confetti';c.style.cssText=`left:${Math.random()*100}%;background:${['#d4af37','#f6e27a','#fff','#c06c84'][i%4]};animation-delay:${Math.random()*.5}s`;$('#dlg').appendChild(c);setTimeout(()=>c.remove(),2500)}},50);
+},true);
+let seen='';document.addEventListener('scroll',e=>{const t=e.target;if(t.classList&&t.classList.contains('slides')){const n=Math.round(t.scrollLeft/t.clientWidth)+'';if(t.dataset.n!==undefined&&t.dataset.n!==n)tone([988],'triangle',.04);t.dataset.n=n}else if(t===document)seen=''},true);
+// 3D tilt that follows the finger or mouse
+const flat=()=>document.querySelectorAll('.item').forEach(c=>c.style.transform='');
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.item');if(!c||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const r=c.getBoundingClientRect();c.style.transform=`rotateY(${((e.clientX-r.left)/r.width-.5)*14}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*10}deg)`});
+['pointerup','pointercancel','pointerout'].forEach(n=>document.addEventListener(n,flat));
+for(let i=0;i<16;i++){const p=document.createElement('i');p.className='spark';p.style.cssText=`left:${Math.random()*100}%;animation-duration:${7+Math.random()*9}s;animation-delay:-${Math.random()*9}s`;document.body.appendChild(p)}
+render();
+</script>
+</body>
+</html>
